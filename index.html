@@ -10,7 +10,7 @@
 :root[data-theme="dark"]{--bg:#17181c;--fg:#eee;--card:#25272e;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;text-align:center}
 main{max-width:380px;margin:auto;padding:8px}
-canvas{width:100%;background:var(--card);border-radius:8px;touch-action:manipulation}
+canvas{width:100%;background:var(--card);border-radius:8px;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 button,input{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #888;background:var(--card);color:var(--fg)}
 p{margin:6px;font-size:14px}
 #cover{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9}#cover[hidden]{display:none}#cover button{margin:6px;min-width:160px}#rank{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto;padding:12px}#rank[hidden]{display:none}.rl{text-align:left;max-width:340px;margin:4px auto;padding-left:28px}.rl li{padding:6px 4px;cursor:pointer;border-radius:6px}.rl li.on{background:var(--card)}#rank h4{margin:14px 0 2px}#rmodal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:11;display:flex;align-items:center;justify-content:center;padding:12px}#rmodal[hidden]{display:none}#rcard{position:relative;background:var(--bg);border-radius:12px;padding:14px;max-width:340px;width:100%;max-height:95vh;overflow:auto}#rb{width:100%;background:var(--card);border-radius:8px}#rx{position:absolute;top:8px;right:8px;padding:4px 10px}#rpick{font-weight:bold;margin:4px 28px 8px}
@@ -270,8 +270,8 @@ function qMarks(c,wv){const n=nOpen(wv);
   c.fillStyle='#d9a85c';c.strokeStyle='#9a6a2c';c.lineWidth=1.2;c.beginPath();c.ellipse(L+12,Tt+19,10,4.3,0,0,7);c.fill();c.stroke();
   c.strokeStyle='#7a5430';c.lineWidth=1.8;c.lineCap='round';c.beginPath();c.moveTo(L+5.5,Tt+1.5);c.lineTo(L+5.5,Tt+18);c.stroke();
   c.fillStyle=l.col;c.strokeStyle='#000b';c.lineWidth=1.1;c.lineJoin='round';c.beginPath();c.moveTo(L+6.5,Tt+2);c.lineTo(L+23,Tt+2);c.lineTo(L+21,Tt+8);c.lineTo(L+23,Tt+14);c.lineTo(L+6.5,Tt+14);c.closePath();c.fill();c.stroke();
-  c.font='bold 8.5px sans-serif';c.textAlign='center';c.lineWidth=2;c.strokeStyle='#000a';c.strokeText(l.n+'-'+(j+1),L+14,Tt+11.2);c.fillStyle='#fff';c.fillText(l.n+'-'+(j+1),L+14,Tt+11.2);c.restore()}));
- QC.forEach(([a,b],i)=>{const L=a*S,Tt=b*S,st=LN.find(l=>l.c0===QC[i]),en=LN.find(l=>l.c1===QC[i]);c.save();c.fillStyle=(st||en).col;c.strokeStyle=(en||st).col;c.lineWidth=3.4;c.beginPath();c.roundRect?c.roundRect(L+1.5,Tt+2.5,21,19,5):c.rect(L+1.5,Tt+2.5,21,19);c.fill();c.stroke();
+  const fl=diff=='mid'?String(j+1):l.n+'-'+(j+1);c.font=diff=='mid'?'bold 11.5px sans-serif':'bold 8.5px sans-serif';c.textAlign='center';c.lineWidth=diff=='mid'?2.4:2;c.strokeStyle='#000a';c.strokeText(fl,L+14,Tt+(diff=='mid'?12:11.2));c.fillStyle='#fff';c.fillText(fl,L+14,Tt+(diff=='mid'?12:11.2));c.restore()}));
+ QC.forEach(([a,b],i)=>{const L=a*S,Tt=b*S,st=LN.find(l=>l.c0===QC[i]),en=LN.find(l=>l.c1===QC[i]);c.save();if(diff=='mid'&&(st||en)){const col=(st||en).col;c.fillStyle=col;c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.roundRect?c.roundRect(L+1.5,Tt+1.5,21,21,5):c.rect(L+1.5,Tt+1.5,21,21);c.fill();c.stroke();c.font='bold '+(st?11:8.5)+'px sans-serif';c.textAlign='center';c.lineWidth=2.4;c.strokeStyle='#000b';c.strokeText(st?'IN':'OUT',L+12,Tt+16);c.fillStyle='#fff';c.fillText(st?'IN':'OUT',L+12,Tt+16);c.restore();return}c.fillStyle=(st||en).col;c.strokeStyle=(en||st).col;c.lineWidth=3.4;c.beginPath();c.roundRect?c.roundRect(L+1.5,Tt+2.5,21,19,5):c.rect(L+1.5,Tt+2.5,21,19);c.fill();c.stroke();
   c.textAlign='left';c.lineJoin='round';c.font='bold 13px sans-serif';let nw=c.measureText(String(i+1)).width;const dd=st?QC.indexOf(st.c1)+1:0,ds=dd?'→'+dd:'';c.font='bold 7.5px sans-serif';const sw=ds?c.measureText(ds).width:0,x0=L+12-(nw+(ds?1.5:0)+sw)/2;
   c.font='bold 13px sans-serif';c.lineWidth=2.4;c.strokeStyle='#0009';c.strokeText(String(i+1),x0,Tt+17);c.fillStyle='#fff';c.fillText(String(i+1),x0,Tt+17);
   if(ds){c.font='bold 7.5px sans-serif';c.lineWidth=2;c.strokeText(ds,x0+nw+1.5,Tt+17);c.fillStyle='#fff';c.fillText(ds,x0+nw+1.5,Tt+17)}c.restore()})}
@@ -351,7 +351,7 @@ $('c').onclick=e=>{
     if(editing()&&jjOK(tt)){j.g=tt.g;j.lv=tt.lv;j.tg=tt.tg||aim(tt.g);j.cd=0;j.n=0;j.ramp=0;cell[k]={rock:1};if(sel==k)sel=null;rocks.clear();route=path();send()}
     else{deny=.6;denyAt=[a,b];denyMsg='흡수할 수 없는 타워예요'}
     return}
-   j.tx=a;j.ty=b;return}}
+   j.sel=false;return}}
  if(quad){const li=laneAt(a,b);if(li>=0){hiLane=hiLane==li?-1:li;return}hiLane=-1}
  const t=cell[k],s0=cell[sel];
 
@@ -418,7 +418,7 @@ $('fup').onclick=()=>{const a=SPD(),i=a.indexOf(fast);fast=a[Math.min(a.length-1
  for(const t of [1,2,3,4,5]){const hd=document.createElement('div');hd.className='ctier t'+t;hd.textContent=ttl[t];gl.append(hd);const gr=document.createElement('div');gr.className='ggrid';
   for(const g of tg[t]){const c=document.createElement('div');c.className='gc t'+t;const i=document.createElement('img');i.src=ART[ARTG[g]];i.style.borderColor=RING[g]||'#aaa';const b=document.createElement('b');b.textContent=G[g][0];const s=document.createElement('small');s.textContent=TRW[g]?BREMO[g]+' '+TRW[g]:'';c.append(i,b,s);const BD={12:'대상 타워\n범위 3.5칸\n공격력 ×2',13:'대상 타워\n범위 3.5칸\n공속 ×2',14:'대상 몹\n범위 3.5칸\n받는 피해 ×2',7:'대상 타워\n범위 5칸\n공격력 +20%\n(누적 최대 +100%)\n다른 버프와 중복'};if(BD[g]){const pp=document.createElement('p');pp.textContent=BD[g];pp.style.whiteSpace='pre-line';pp.style.fontSize='11.5px';pp.style.margin='4px 0 0';c.append(pp)}if(g==19){const pp=document.createElement('p');pp.textContent='⚔ 라인몹은 육군×2 · 보스는 해군×2 · 공중은 공군×2\n🎵 5칸 안 타워 공격력×2 · 공속×2 · 적 받는 피해×2\n\u3000\u00a0(다른 버프와 중복)\n⚠ 한 판에 1개만 만들 수 있어요';c.append(pp)}gr.append(c)}gl.append(gr)}})();
 
-const HEROES=[{name:'짬타이거',sub:'🐯 아군 유닛 · 시작할 때 1마리',img:'jj',lines:['이동: 짬타이거를 누르고 → 갈 칸을 누르세요. 돌을 무시하고 움직여요. 전투 중에도 가능해요.','공격: 가까운 적을 자동 공격해요. 사거리 2.5칸 · 공격력 10','성장: 적을 처치할 때마다 공격력이 올라요. 쉬움 +1% · 보통/어려움 +0.5% (상한 없음)','흡수: 준비 시간에 "흡수하기" → 타워 선택. 그 타워의 사거리·공격 방식·단계를 가져오고, 공격력은 타워 공격력 × 성장 배율이에요. 흡수한 타워는 돌로 바뀌어요.','다시 흡수하면 이전 능력은 사라져요. 성장은 그대로 이어져요.','흡수 불가: 아이돌 · 보급차 · 소총버프 · 꿍스참모총장','소이탄을 흡수하면 5칸 안 타워에 공격력 +20%를 줘요 (성장과 무관하게 고정 · 다른 소이탄과 누적 최대 +100%).','근처 버프 타워의 효과는 짬타이거도 받아요.']}];
+const HEROES=[{name:'짬타이거',sub:'🐯 아군 유닛 · 시작할 때 1마리',img:'jj',lines:['이동: 짬타이거를 눌러 선택한 뒤 손가락으로 끌어서 옮겨요. 돌을 무시하고 움직여요. 전투 중에도 가능해요. 아무 곳이나 누르면 선택이 풀려요.','공격: 가까운 적을 자동 공격해요. 사거리 2.5칸 · 공격력 10','성장: 적을 처치할 때마다 공격력이 올라요. 쉬움 +1% · 보통/어려움 +0.5% (상한 없음)','흡수: 준비 시간에 "흡수하기" → 타워 선택. 그 타워의 사거리·공격 방식·단계를 가져오고, 공격력은 타워 공격력 × 성장 배율이에요. 흡수한 타워는 돌로 바뀌어요.','다시 흡수하면 이전 능력은 사라져요. 성장은 그대로 이어져요.','흡수 불가: 아이돌 · 보급차 · 소총버프 · 꿍스참모총장','소이탄을 흡수하면 5칸 안 타워에 공격력 +20%를 줘요 (성장과 무관하게 고정 · 다른 소이탄과 누적 최대 +100%).','근처 버프 타워의 효과는 짬타이거도 받아요.']}];
 (function(){const hl=$('hlist');for(const h of HEROES){const c=document.createElement('div');c.className='hc';const hh=document.createElement('div');hh.className='hh';const i=document.createElement('img');i.src=ART[h.img];const d=document.createElement('div');const b=document.createElement('b');b.textContent=h.name;const sm=document.createElement('small');sm.textContent=h.sub;d.append(b,sm);hh.append(i,d);const ul=document.createElement('ul');for(const t of h.lines){const li=document.createElement('li');li.textContent=t;ul.append(li)}c.append(hh,ul);hl.append(c)}
  const tab=n=>{$('gt1').classList.toggle('on',n==1);$('gt2').classList.toggle('on',n==2);$('glist').hidden=n!=1;$('hlist').hidden=n!=2;$('grule').textContent=n==1?'타워 아이콘·이름·특성이에요. 조합표와 같이 보며 재료를 맞춰 보세요.':'영웅은 타워와 별개로 움직이는 아군이에요. 앞으로 더 늘어날 예정이에요.'};$('gt1').onclick=()=>tab(1);$('gt2').onclick=()=>tab(2)})();
 $('help').onclick=()=>{$('cmodal').hidden=false};$('cclose').onclick=$('cx').onclick=()=>{$('cmodal').hidden=true};$('cmodal').onclick=e=>{if(e.target==$('cmodal'))$('cmodal').hidden=true};
@@ -474,7 +474,7 @@ const jjN=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e4?(v/1e3).toFixed(1)+'k':v>=100?
 function jjStat(){const j=JJ,k=1+jjR()*j.kills;if(j.g==null)return{name:'짬타이거',rg:JJB[3],atk:JJB[2]*k};const d=G[j.g];return{name:d[0],rg:d[3]+(j.lv-1)*.5,atk:d[2]*Math.pow(4.5,j.lv-1)*(j.lv>=4?2:1)*k}}
 let jjX=false,jjTxt='';
 function jjSum(){const j=JJ,st=jjStat();return(j.g==null?'':st.name+' '+j.lv+'단 · ')+'사거리 '+st.rg+' · 공격 '+jjN(st.atk)+' · 처치 '+j.kills+'(+'+jjP()+'%)'}
-function jjUI(){const j=JJ,b=$('jjab'),f=$('jji'),on=j.sel&&!$('game').hidden&&phase!='over'&&!food;if(!on){b.hidden=true;f.hidden=true;return}
+function jjUI(){const j=JJ,b=$('jjab'),f=$('jji'),on=j.sel&&!$('game').hidden&&phase!='over'&&!food&&!jjDrag;if(!on){b.hidden=true;f.hidden=true;return}
  const ed=editing(),r=$('c').getBoundingClientRect(),gr=$('game').getBoundingClientRect(),Yc=px(j.y)-(j.g!=null?31:22),up=Yc<8,cx=Math.max(r.left+26,Math.min(r.right-26,r.left+px(j.x)*r.width/312));
  b.hidden=false;b.disabled=!ed&&!jjAbs;b.classList.toggle('cx',jjAbs);const bt=jjAbs?'흡수취소':'흡수하기';if(b.textContent!=bt)b.textContent=bt;b.style.left=(cx-gr.left)+'px';b.style.top=(r.top-gr.top+(up?px(j.y)+26:Yc)*r.height/408)+'px';b.style.transform=up?'translate(-50%,0)':'translate(-50%,-100%)';
  if(jjX||jjAbs){f.hidden=true;return}
@@ -701,7 +701,7 @@ const TUT=[['#cwrap','🎯 목표','<b>100라운드</b>를 버티면 클리어�
 ['#cwrap','🪨 골라서 남기기','5개 중 <b>정해진 개수</b>(1개 또는 2개, 화면 안내 참고)만 골라 남기면 나머지는 <b>돌</b>이 돼요. 돌은 길을 막아서 몹이 더 멀리 돌아가요. 고르는 동안에는 돌을 지울 수 없어요.'],
 ['#cwrap','✨ 합체와 조합','같은 타워 <b>3개</b>를 모아 타워를 누르면 <b>2단</b>이 돼요. 조합이 되는 타워는 위쪽 팝업에 버튼이 뜨고, 안 되는 타워는 <b>필요한 재료</b>가 떠요. 뽑기에서 같은 타워가 4개·5개 나오면 3단·4단이 바로 나와요.'],
 ['#cwrap','🌟 상위 타워 등장','뽑기에서 가끔 <b>2·3·4단 상위 타워</b>가 바로 나와요. 이때 화면 가운데 <b>금색 글씨</b>로 알려줘요. 놓치지 말고 꼭 남기세요!'],
-['#cwrap','🐯 짬타이거','시작할 때 나오는 <b>아군 유닛</b>이에요. <b>짬타이거를 누르고 → 갈 칸을 누르면</b> 돌을 무시하고 이동해요. 가까운 적을 자동으로 공격하고, <b>처치할 때마다 공격력이 올라요</b>(쉬움 +1%, 보통·어려움 +0.5%).'],
+['#cwrap','🐯 짬타이거','시작할 때 나오는 <b>아군 유닛</b>이에요. <b>짬타이거를 눌러 선택한 뒤 끌면</b> 손가락을 따라 돌을 무시하고 이동해요. 아무 곳이나 누르면 선택이 풀려요. 가까운 적을 자동으로 공격하고, <b>처치할 때마다 공격력이 올라요</b>(쉬움 +1%, 보통·어려움 +0.5%).'],
 ['#cwrap','🍽️ 흡수하기','짬타이거를 선택하면 머리 위에 <b>흡수하기</b>가 떠요(준비 시간만). 누른 뒤 타워를 고르면 그 타워의 <b>사거리·공격 방식·단계</b>를 가져오고 타워는 <b>돌</b>이 돼요. <b>버프 타워</b>(아이돌·보급차·소총버프·꿍스)는 흡수할 수 없고, <b>소이탄</b>을 흡수하면 주변 타워에 공격력 +20%를 줘요. 아래 정보 팝업에서 <b>✕</b>로 닫을 수 있어요.'],
 ['#cwrap','⚠️ 보스·공중 알림','<b>보스</b>나 <b>공중 몹</b>이 나오는 라운드 직전 준비 시간에 화면 가운데 글씨가 깜빡이고 소리가 나요. 공중 몹은 <b>대공 타워</b>(방공병·대공포·요격기·공군참모총장 등)만 공격할 수 있어요.'],
 ['#help','📋 조합표 · 📖 도감','<b>조합표</b>에서 모든 조합을, <b>도감</b>에서 타워 특성과 <b>영웅(짬타이거)</b> 정보를 볼 수 있어요. 막힐 때마다 확인해 보세요.'],
@@ -766,7 +766,8 @@ avoidOv($('cb'),$('ib'));avoidOv($('cb'),$('tg'));$('rw').hidden=true;if(rwG!=nu
 setInterval(()=>{if(document.hidden)step(.2)},200);
 // PC: 마우스 드래그로 돌 선택, Del 키로 삭제
 let box=null,dragged=false;const click0=$('c').onclick;
-$('c').onclick=e=>{if(dragged){dragged=false;return}click0(e)};
+let jjDrag=false,jjMv=false,jjDrT=0;
+$('c').onclick=e=>{if(performance.now()-jjDrT<150)return;if(dragged){dragged=false;return}click0(e)};
 const at=e=>{const r=$('c').getBoundingClientRect();return [(e.clientX-r.left)*312/r.width,(e.clientY-r.top)*408/r.height]};
 $('c').addEventListener('pointerdown',e=>{dragged=false;if(e.pointerType!='mouse'||e.button||!editing())return;const p=at(e);box=[...p,...p];$('c').setPointerCapture(e.pointerId)});
 $('c').addEventListener('pointermove',e=>{if(!box)return;[box[2],box[3]]=at(e)});
@@ -774,6 +775,17 @@ $('c').addEventListener('pointercancel',()=>box=null);
 $('c').addEventListener('pointerup',e=>{if(!box)return;const [x1,y1]=box,[x2,y2]=at(e);box=null;
  if(Math.hypot(x2-x1,y2-y1)<8||!editing())return;dragged=true;rocks.clear();sel=null;
  for(const k in cell){const [a,b]=k.split(',').map(Number),X=a*S+S/2,Y=b*S+S/2;if(cell[k].rock&&X>=Math.min(x1,x2)&&X<=Math.max(x1,x2)&&Y>=Math.min(y1,y2)&&Y<=Math.max(y1,y2))rocks.add(k)}});
+let jjLPt=null,jjLPxy=null,jjLPf=false;
+$('c').addEventListener('pointerdown',e=>{const j=JJ;if(jjAbs||food||swapping||phase=='over')return;const r=$('c').getBoundingClientRect(),fx=(e.clientX-r.left)*312/r.width/S,fy=(e.clientY-r.top)*408/r.height/S;if(Math.hypot(fx-.5-j.x,fy-.5-j.y)>=.9)return;
+ if(j.sel){jjDrag=true;jjMv=false;box=null;try{$('c').setPointerCapture(e.pointerId)}catch(_){}return}
+ clearTimeout(jjLPt);jjLPxy=[e.clientX,e.clientY];const id=e.pointerId;
+ jjLPt=setTimeout(()=>{jjLPt=null;const j=JJ;if(j.sel||food||phase=='over')return;j.sel=true;jjX=false;sel=null;rocks.clear();jjDrag=true;jjMv=false;jjLPf=true;box=null;try{$('c').setPointerCapture(id)}catch(_){}buzz(30)},300)});
+$('c').addEventListener('pointermove',e=>{if(jjLPt&&jjLPxy&&Math.hypot(e.clientX-jjLPxy[0],e.clientY-jjLPxy[1])>10){clearTimeout(jjLPt);jjLPt=null}});
+$('c').addEventListener('contextmenu',e=>e.preventDefault());
+$('c').addEventListener('pointermove',e=>{if(!jjDrag)return;const r=$('c').getBoundingClientRect(),fx=(e.clientX-r.left)*312/r.width/S-.5,fy=(e.clientY-r.top)*408/r.height/S-.5;JJ.tx=Math.max(0,Math.min(W-1,fx));JJ.ty=Math.max(0,Math.min(H-1,fy));if(Math.hypot(JJ.tx-JJ.x,JJ.ty-JJ.y)>.35)jjMv=true});
+const jjEnd=()=>{clearTimeout(jjLPt);jjLPt=null;if(!jjDrag)return;jjDrag=false;if(jjMv||jjLPf)jjDrT=performance.now();jjMv=false;jjLPf=false};
+$('c').addEventListener('pointerup',jjEnd);$('c').addEventListener('pointercancel',jjEnd);
+$('c').addEventListener('touchmove',e=>{if(jjDrag)e.preventDefault()},{passive:false});
 addEventListener('keydown',e=>{if((e.key=='Delete'||e.key=='Backspace')&&e.target?.tagName!='INPUT'&&!$('game').hidden&&!paused()&&rocks.size){e.preventDefault();$('del').onclick()}});
 requestAnimationFrame(loop);
 
