@@ -340,10 +340,10 @@ $('c').onclick=e=>{
  const r=$('c').getBoundingClientRect(),fx=(e.clientX-r.left)*312/r.width/S,fy=(e.clientY-r.top)*408/r.height/S,a=Math.floor(fx),b=Math.floor(fy),k=key(a,b);
  if(a<0||a>=W||b<0||b>=H||phase=='over')return;
  if(!food&&!swapping){const j=JJ;
-  if(Math.hypot(fx-.5-j.x,fy-.5-j.y)<.9){if(jjAbs)jjAbs=false;else{j.sel=!j.sel;if(j.sel)jjX=false}return}
+  if(Math.hypot(fx-.5-j.x,fy-.5-j.y)<.9){if(jjAbs)jjAbs=false;else{j.sel=!j.sel;if(j.sel){jjX=false;sel=null;rocks.clear()}}return}
   if(j.sel){const tt=cell[k];
    if(jjAbs){jjAbs=false;
-    if(editing()&&jjOK(tt)){j.g=tt.g;j.lv=tt.lv;j.tg=tt.tg||aim(tt.g);j.cd=0;j.n=0;j.ramp=0;delete cell[k];if(sel==k)sel=null;rocks.clear();route=path();send()}
+    if(editing()&&jjOK(tt)){j.g=tt.g;j.lv=tt.lv;j.tg=tt.tg||aim(tt.g);j.cd=0;j.n=0;j.ramp=0;cell[k]={rock:1};if(sel==k)sel=null;rocks.clear();route=path();send()}
     else{deny=.6;denyAt=[a,b];denyMsg='흡수할 수 없는 타워예요'}
     return}
    j.tx=a;j.ty=b;return}}
@@ -394,6 +394,7 @@ function useful(c){if(c.used||c.rock)return false;
 const nm=([g,l])=>G[g][0]+(l>1&&(food||g<7||g==10)?l+'단':'');
 function nearText(){const out=[];for(const [o,need] of rules()){const h=have(need),miss=need.filter((_,i)=>!h[i]);if(miss.length==1&&need.length>1)out.push(`${G[o][0]}까지 ${nm(miss[0])} 1개!`)}return out.slice(0,2).join(' · ')}
 function cards(){return '같은 것 3개 → 2단 (뽑기에서 4개 → 3단, 5개 → 4단)'+rules().map(([o,need])=>{const h=have(need);return `<div style="background:var(--card);border-radius:8px;padding:6px;margin:4px 0;text-align:left"><b>${G[o][0]}</b> <small style="opacity:.8">${G[o][6].replace(/^[0-9]단[^:]*:? ?/,'')}</small><br>`+need.map((n,i)=>`<span style="opacity:${h[i]?1:.55}"><span style="color:${G[n[0]][1]||'#f59e0b'}">●</span>${nm(n)} ${h[i]?'✅':'⬜'}</span>`).join(' + ')+'</div>'}).join('')}
+const pickDone=()=>picks.length==5&&picks.some(k=>cell[k]?.chosen)&&(picks.filter(k=>cell[k]?.chosen).length>=KEEP||picks.every(k=>!cell[k]||cell[k].chosen||cell[k].used||cell[k].rock));
 const mates=t=>picks.map(p=>cell[p]).filter(o=>o!=t&&o.g==t.g&&!o.used&&!o.rare&&!o.chosen);
 const canUp=t=>t.temp&&picks.length==5&&!t.used&&!t.chosen&&!t.rare&&!special(t.g)&&mates(t).length>=2;
 function aimAt(t,v){if(t.tg==v)return;t.tg=v;t.cd=Math.max(t.cd,.5);t.ramp=0}
@@ -434,14 +435,14 @@ function draws(){if(!food){const v=Math.random(),pk=a=>a[Math.random()*a.length|
  since++;return roll()}
 $('get').onclick=()=>{const k=[...rocks][0];if(!editing()||!token||!cell[k]?.rock)return;const g=+$('pick').value,[a,b]=k.split(',').map(Number);cell[k]={g,lv:1,cd:0,a,b,tg:aim(g)};rocks.clear();token--};
 $('sw').onclick=()=>{swapping=!swapping;$('cb').hidden=true;$('ib').hidden=true};
-$('del').onclick=()=>{if(!editing())return;for(const k of rocks)if(cell[k]?.rock)delete cell[k];rocks.clear();route=path()};
+$('del').onclick=()=>{if(!editing())return;if(phase=='build'&&picks.length){deny=1.2;denyAt=null;denyMsg='먼저 타워를 선택하세요';return}for(const k of rocks)if(cell[k]?.rock)delete cell[k];rocks.clear();route=path()};
 $('mix').onclick=()=>{const t=cell[sel];if(!editing()||!t||t.rock||t.lv>=2||special(t.g))return;
  const o=same(t).filter(k=>k!=sel).slice(0,2);if(o.length<2)return;
  for(const k of o)cell[k]={rock:1};t.lv++};
 function finish(){up=null;swapping=false;let nr=0;for(const p of picks){const c=cell[p];if(c.chosen){delete c.temp;c.tg=aim(c.g)}else{cell[p]={rock:1};nr++}}picks=[];if(nr){sfx('rock');buzz(20)}}
 function go(){rocks.clear();finish();ready=wave+1;phase='wait';sel=null;send()}
 function restart(){jjReset();alertFor=-1;gt=0;win=false;swaps=2;swapping=false;rocks.clear();saved=false;cell={};picks=[];sel=null;mob=[];shots=[];fx=[];bossF=0;wave=0;ready=0;lives=30;phase='build';spawn=0;st=0;bossHp=0;bossMax=0;bossT=0;dmg=0;why='';bt=45;rerolls=2;token=0;since=0;flash=0;route=path();send()}
-$('go').onclick=()=>{if(phase=='ready'||(phase=='build'&&picks.length==5&&picks.some(k=>cell[k].chosen)))go();else if(phase=='over')restart()};
+$('go').onclick=()=>{if(phase=='ready'||(phase=='build'&&pickDone()))go();else if(phase=='over')restart()};
 const paused=()=>pz||players().some(p=>p.pz);
 function setPause(v){pz=v;send()}
 $('pause').onclick=()=>{if(phase=='over'||paused())return;if(room){if(!uses)return;uses--}setPause(true)};
@@ -451,7 +452,7 @@ $('home').onclick=()=>{const r=room;pz=false;send();room=null;joinedCode='';try{
  food=false;setQuad('gem');B={spd:13,atk:12,weak:14};KEEP=1;G.splice(0,G.length,...G0);POOL=[...POOL0];special=special0;aim=aim0;recipe=recipe0;$('book').innerHTML=book0;$('pick').innerHTML='';
  restart();uses=2;fast=1;fsh();$('book').hidden=true;$('join').disabled=false;$('game').hidden=true;$('lobby').hidden=false;document.body.className='st2'};
 const mobHp=w=>8.5*w*Math.pow(1.19,Math.min(w,30)-1)*Math.pow(1.08,Math.max(0,Math.min(w,60)-30))*Math.pow(1.06,Math.max(0,w-60));
-function start(){wave=ready;phase='fight';spawn=9;st=0;dmg=0;const n=players().length;
+function start(){JJ.sel=false;jjAbs=false;wave=ready;phase='fight';spawn=9;st=0;dmg=0;const n=players().length;
  bossMax=wave%5?0:Math.round(Math.max(1250*Math.pow(wave/5,1.8),mobHp(wave)*6)*n*(1+.1*(n-1))*(diff=='mid'?1.5:diff=='quad'?1.7:1));bossHp=bossMax;bossT=60;send()}
 const JJB=['짬타이거','#f59e0b',10,2.5,1,'one'];let JJ=null,jjAbs=false,jjB=-1;
 function jjReset(){JJ={jj:1,g:null,lv:1,x:6,y:14,tx:6,ty:14,a:6,b:14,kills:0,k:1,cd:0,mf:0,n:0,ramp:0,tg:'mob',sel:false};jjAbs=false;jjB=-1}
@@ -744,7 +745,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
    el.style.top=tp+'px';el.style.left=Math.max(cv.offsetLeft+2,Math.min(x0-bw/2,cv.offsetLeft+cw-bw-2))+'px';prev=el})}}
 avoidOv($('cb'),$('ib'));avoidOv($('cb'),$('tg'));$('rw').hidden=true;if(rwG!=null&&(!editing()||token<=0))rwG=null;if(token<=0||!editing())$('rwp').hidden=true;{const rb=$('rwb');rb.disabled=!(editing()&&(token>0||rwG!=null));const s=rwG!=null?'취소':`보상 ×${token}`;if(rb.textContent!==s)rb.textContent=s;rb.classList.toggle('on',rwG!=null)}
  $('re').textContent=`다시 뽑기 ${rerolls}`;$('re').disabled=!(phase=='build'&&picks.length&&rerolls);
- $('rank2').hidden=phase!='over';$('testend').hidden=!TEST||phase=='over';const g=$('go');g.disabled=phase!='ready'&&phase!='over'&&!(phase=='build'&&picks.length==5&&picks.some(k=>cell[k].chosen));g.textContent=phase=='over'?'다시 하기':'바로 시작';
+ $('rank2').hidden=phase!='over';$('testend').hidden=!TEST||phase=='over';const g=$('go');g.disabled=phase!='ready'&&phase!='over'&&!(phase=='build'&&pickDone());g.textContent=phase=='over'?'다시 하기':'바로 시작';
  requestAnimationFrame(loop)}
 setInterval(()=>{if(document.hidden)step(.2)},200);
 // PC: 마우스 드래그로 돌 선택, Del 키로 삭제
