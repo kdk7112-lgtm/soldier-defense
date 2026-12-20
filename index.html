@@ -458,13 +458,14 @@ function start(){JJ.sel=false;jjAbs=false;wave=ready;phase='fight';spawn=9;st=0;
 const JJB=['짬타이거','#f59e0b',10,2.5,1,'one'];let JJ=null,jjAbs=false,jjB=-1;
 function jjReset(){JJ={jj:1,g:null,lv:1,x:6,y:14,tx:6,ty:14,a:6,b:14,kills:0,k:1,cd:0,mf:0,n:0,ramp:0,tg:'mob',sel:false};jjAbs=false;jjB=-1}
 jjReset();
+const jjR=()=>diff=='gem'?.01:.005,jjP=()=>+(JJ.kills*jjR()*100).toFixed(1);
 const jjOK=t=>t&&!t.rock&&!t.temp&&t.g!=19&&G[t.g][5]!='buff';
 const jjBan=t=>t&&!t.rock&&!t.temp&&(t.g==19||G[t.g][5]=='buff');
 function jjMove(dt){if(!(dt>=0)||!(dt<1))return;const j=JJ,dx=j.tx-j.x,dy=j.ty-j.y,d=Math.hypot(dx,dy),v=5*dt;if(d<=v){j.x=j.tx;j.y=j.ty}else{j.x+=dx/d*v;j.y+=dy/d*v}j.a=j.x;j.b=j.y}
 const jjN=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e4?(v/1e3).toFixed(1)+'k':v>=100?String(Math.round(v)):v.toFixed(1);
-function jjStat(){const j=JJ,k=1+.01*j.kills;if(j.g==null)return{name:'짬타이거',rg:JJB[3],atk:JJB[2]*k};const d=G[j.g];return{name:d[0],rg:d[3]+(j.lv-1)*.5,atk:d[2]*Math.pow(4.5,j.lv-1)*(j.lv>=4?2:1)*k}}
+function jjStat(){const j=JJ,k=1+jjR()*j.kills;if(j.g==null)return{name:'짬타이거',rg:JJB[3],atk:JJB[2]*k};const d=G[j.g];return{name:d[0],rg:d[3]+(j.lv-1)*.5,atk:d[2]*Math.pow(4.5,j.lv-1)*(j.lv>=4?2:1)*k}}
 let jjX=false,jjTxt='';
-function jjSum(){const j=JJ,st=jjStat();return(j.g==null?'':st.name+' '+j.lv+'단 · ')+'사거리 '+st.rg+' · 공격 '+jjN(st.atk)+' · 처치 '+j.kills+'(+'+j.kills+'%)'}
+function jjSum(){const j=JJ,st=jjStat();return(j.g==null?'':st.name+' '+j.lv+'단 · ')+'사거리 '+st.rg+' · 공격 '+jjN(st.atk)+' · 처치 '+j.kills+'(+'+jjP()+'%)'}
 function jjUI(){const j=JJ,b=$('jjab'),f=$('jji'),on=j.sel&&!$('game').hidden&&phase!='over'&&!food;if(!on){b.hidden=true;f.hidden=true;return}
  const ed=editing(),r=$('c').getBoundingClientRect(),Yc=px(j.y)-(j.g!=null?31:22),up=Yc<8,cx=Math.max(r.left+26,Math.min(r.right-26,r.left+px(j.x)*r.width/312));
  b.hidden=false;b.disabled=!ed&&!jjAbs;b.classList.toggle('cx',jjAbs);const bt=jjAbs?'흡수취소':'흡수하기';if(b.textContent!=bt)b.textContent=bt;b.style.left=cx+'px';b.style.top=(r.top+(up?px(j.y)+26:Yc)*r.height/408)+'px';b.style.transform=up?'translate(-50%,0)':'translate(-50%,-100%)';
@@ -517,7 +518,7 @@ function step(dt){
  for(const t of Object.values(cell))if(!t.temp&&!t.rock&&(t.g==B.weak||t.g==B.slow))for(const m of mob)if(Math.hypot(m.x-t.a,m.y-t.b)<=BR){if(t.g==B.weak)m.curse=.2;else m.chill=.2}
  for(const t of Object.values(cell))if(t.g==19&&!food&&!t.temp&&!t.rock)for(const m of mob)if(Math.hypot(m.x-t.a,m.y-t.b)<=5)m.kc=.2;
  for(const k in cell){const t=cell[k];if(t.rock)continue;if(t.g==19&&!food){if(!t.sub)t.sub=[16,17,18].map(g=>({g,lv:1,a:t.a,b:t.b,cd:0,tg:aim(g),k:2,ramp:0,n:0,mf:0}));for(const q of t.sub){q.a=t.a;q.b=t.b;q.mf-=dt;if((q.cd-=dt)<=0)hit(q);if(q.mf>0)t.mf=.07}continue}if((t.cd-=dt)<=0)hit(t)}
- if(!food){JJ.a=JJ.x;JJ.b=JJ.y;JJ.k=1+.01*JJ.kills;JJ.mf-=dt;if((JJ.cd-=dt)<=0)hit(JJ)}
+ if(!food){JJ.a=JJ.x;JJ.b=JJ.y;JJ.k=1+jjR()*JJ.kills;JJ.mf-=dt;if((JJ.cd-=dt)<=0)hit(JJ)}
  for(const m of mob){m.f-=dt;if(m.h<=0&&!m.out&&m.by&&!m.cr){m.cr=1;JJ.kills++}if(m.h<=0&&!m.out&&fx.length<40){fx.push({x:m.x,y:m.y,l:.22,t0:.22,de:0,dur:.22,c:m.line?'#fbbf24':'#fff',k:1,big:m.line});sfx('kill')}}
  for(const t of Object.values(cell))t.mf-=dt;bossF-=dt;
  mob=mob.filter(m=>m.h>0);
