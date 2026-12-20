@@ -294,6 +294,7 @@ const G=[['화염병','#e5484d',14,2.2,.8,'fire','화염: 짧은 사거리, 강�
 ['대공포','#0ea5e9',400,6,.6,'air','2단 대공 전용: 강력'],['아이돌','#b45309',0,3,1,'buff','2단 버프: 대상 타워 · 3.5칸 · 공격력 ×2'],['보급차','#84cc16',0,3,1,'buff','2단 버프: 대상 타워 · 3.5칸 · 공속 ×2'],['소총버프','#7e22ce',0,3,1,'buff','2단 버프: 대상 몹 · 3.5칸 · 받는 피해 ×2'],['요격기','#1d4ed8',1800,9,.5,'air','3단 공중 특화'],
 ['육군참모총장','#a5f3fc',1800,8,.35,'ice','4단 라인 특화: 둔화·받는 피해 +50%'],['해군참모총장','#7f1d1d',2800,8,.8,'judge','4단 보스 특화: 오래 때릴수록 강해짐'],['공군참모총장','#dc2626',7000,12,.4,'air','4단 공중 특화'],['꿍스참모총장','#e879f9',0,8,.05,'kung','히든: 육·해·공 능력 ×2 + 5칸 버프 3종 (한 판 1개)']];
 let POOL=[0,1,2,3,4,5,6,10],roll=()=>POOL[Math.random()*POOL.length|0],isAir=w=>w%10==7&&(!quad||w>=17),special=g=>g>6&&g!=10,food=false,B={spd:13,atk:12,weak:14},rocks=new Set(),KEEP=1,flash=0,since=0;
+const UNLOCK_ALL=true;/* 정식 등록 때 false로 바꾸면 배속·모드 잠금이 다시 켜져요 */
 let alertFor=-1;function warnAlert(w){const l=[];if(w%5==0)l.push('<div class=b>⚠️ 보스 등장!</div>');if(isAir(w))l.push('<div class=a>✈️ 공중 몹 등장!</div>');if(!l.length)return;const e=$('warn');e.innerHTML=l.join('');e.classList.remove('on');void e.offsetWidth;e.classList.add('on');for(let k=0;k<3;k++)setTimeout(()=>{sfx('warn');buzz(80)},k*800)}
 let bt=45,pz=false,pzLeft=30,uses=2,gt=0,win=false;const fmtT=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return (h?h+'시간 ':'')+(h||m?m+'분 ':'')+c+'초'};
 let rerolls=2,token=0,fast=1,best=0;
@@ -401,7 +402,7 @@ function aimAt(t,v){if(t.tg==v)return;t.tg=v;t.cd=Math.max(t.cd,.5);t.ramp=0}
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=cell[sel];if(t&&!t.rock)aimAt(t,b.dataset.t)});
 $('all').onclick=()=>{for(const k in cell)if(!cell[k].rock)aimAt(cell[k],'mid')};
 $('re').onclick=()=>{if(phase=='build'&&picks.length&&rerolls){rerolls--;for(const k of picks){let c=cell[k];if(c.rock){const [ra,rb]=k.split(',').map(Number);c=cell[k]={g:0,lv:1,cd:0,a:ra,b:rb,temp:1}}const d=draws();delete c.rare;c.lv=1;c.chosen=c.used=0;if(typeof d=='object')Object.assign(c,d);else c.g=d}up=null}};
-const SPD=()=>best>=50?[1,2,5,10]:best>=30?[1,2,5]:[1,2],fsh=()=>{$('fspd').textContent=fast+'배';$('fup').disabled=fast>=SPD().slice(-1)[0];$('fdn').disabled=fast<=1};
+const SPD=()=>UNLOCK_ALL||best>=50?[1,2,5,10]:best>=30?[1,2,5]:[1,2],fsh=()=>{$('fspd').textContent=fast+'배';$('fup').disabled=fast>=SPD().slice(-1)[0];$('fdn').disabled=fast<=1};
 $('fup').onclick=()=>{const a=SPD(),i=a.indexOf(fast);fast=a[Math.min(a.length-1,i+1)];fsh()};$('fdn').onclick=()=>{const a=SPD(),i=a.indexOf(fast);fast=a[Math.max(0,i-1)];fsh()};fsh();
 (function(){const lst=$('clist'),tg={2:[11,12,13,14],3:[7,8,9,15],4:[16,17,18]},ttl={2:'2단 조합',3:'3단 조합',4:'4단 조합'};
  const ico=g=>{const i=document.createElement('img');i.src=ART[ARTG[g]];i.style.borderColor=RING[g]||'#aaa';return i};
@@ -626,7 +627,7 @@ const localRanks=()=>{try{return JSON.parse(localStorage.getItem('gemdef:ranks')
 const top10=(l,n=10)=>{const seen=new Set();return l.slice().sort((p,q)=>(q.cleared?1:0)-(p.cleared?1:0)||(p.cleared&&q.cleared?p.secs-q.secs:q.score-p.score)||(p.at||Date.parse(p.created_at)||0)-(q.at||Date.parse(q.created_at)||0)).filter(r=>{const k=String(r.name).trim().toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,n)};
 const bk=()=>'gemdef:best:'+String(myName).trim().toLowerCase();
 function setBest(v){v=+v||0;if(v>best){best=v;try{localStorage.setItem(bk(),String(v))}catch(e){}}}
-let bm={gem:0,mid:0,quad:0};const LOCKON=!/unlock|test/.test(location.hash);
+let bm={gem:0,mid:0,quad:0};const LOCKON=!UNLOCK_ALL&&!/unlock|test/.test(location.hash);
 const bmk=m=>'gemdef:bm:'+m+':'+String(myName).trim().toLowerCase();
 function setBm(m,v){v=+v||0;if(!(m in bm))return;if(v>bm[m]){bm[m]=v;try{localStorage.setItem(bmk(m),String(v))}catch(e){}}lockUI()}
 const LK={mmid:['gem','쉬움'],mquad:['mid','보통']};
