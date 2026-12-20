@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>솔져 디펜스</title>
 <meta name="claude:search" content="1~4인 협동 타워 디펜스 게임. 보석을 뽑아 미로를 만들고, 5라운드마다 나오는 중앙 보스를 함께 잡는다. 보석타워 방식의 모바일용 시제품.">
 <style>button,select,label,a,#game,#lobby,#cwrap,canvas{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -708,4 +708,6 @@ $('c').addEventListener('pointerup',e=>{if(!box)return;const [x1,y1]=box,[x2,y2]
  for(const k in cell){const [a,b]=k.split(',').map(Number),X=a*S+S/2,Y=b*S+S/2;if(cell[k].rock&&X>=Math.min(x1,x2)&&X<=Math.max(x1,x2)&&Y>=Math.min(y1,y2)&&Y<=Math.max(y1,y2))rocks.add(k)}});
 addEventListener('keydown',e=>{if((e.key=='Delete'||e.key=='Backspace')&&e.target?.tagName!='INPUT'&&!$('game').hidden&&!paused()&&rocks.size){e.preventDefault();$('del').onclick()}});
 requestAnimationFrame(loop);
+
+(function(){let lt=0;document.addEventListener('touchend',e=>{const n=Date.now(),d=n-lt;lt=n;if(d>0&&d<350&&!e.target.closest('input,select,textarea')){e.preventDefault();const b=e.target.closest('button');if(b&&!b.disabled)b.click()}},{passive:false})})();
 </script></body></html>
