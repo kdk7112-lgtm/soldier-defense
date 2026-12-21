@@ -641,7 +641,7 @@ $('fup').onclick=()=>{const a=SPD(),i=a.indexOf(fast);fast=a[Math.min(a.length-1
 const HEROES=[
 {name:'짬타이거',sub:'줄임말 짬타 · 5칸/초',img:'jj',lines:['공격: 가까운 적 자동 공격 (사거리 2.5 · 공격력 10)','성장: 처치할 때마다 공격력 상승 (쉬움 +1% · 보통/어려움 +0.5% · 상한 없음)','흡수: 준비 시간에 타워의 사거리·공격 방식·단계를 복사, 그 타워는 돌로 변함','다시 흡수하면 이전 능력은 사라지고 성장은 유지','흡수 불가: 아이돌 · 보급차 · 소총버프 · 꿍스참모총장','소이탄 흡수: 5칸 안 타워 공격력 +20% (소이탄끼리 누적, 최대 +100%)','근처 버프 타워 효과를 받음']},
 {name:'당직사관 부엉이',sub:'줄임말 붱 · 5칸/초',img:'h_ow',lines:['버프: 주변 3.5칸 타워 공격력 ×1.3 (다른 버프와 곱해짐)','직접 공격 없음']},
-{name:'초소멧돼지',sub:'줄임말 초멧 · 3칸/초',img:'h_bo',lines:['밀치기: 1.5초마다 주변 1.2칸 몹을 1칸 뒤로','약점: 3초간 받는 피해 +20%','보스는 안 밀리고 약점만 적용','직접 공격 없음']},
+{name:'초소멧돼지',sub:'줄임말 초멧 · 3칸/초',img:'h_bo',lines:['밀치기: 1.5초마다 주변 2칸 몹을 2칸 뒤로 (라인보스는 1칸)','약점: 3초간 받는 피해 +20%','가운데 보스는 안 밀리고 약점만 적용','직접 공격 없음']},
 {name:'PX달팽이',sub:'줄임말 달팽 · 2칸/초',img:'h_sn',lines:['감속: 주변 3.5칸 몹 이동속도 −30%','직접 공격 없음']},
 {name:'건빵 별사탕 요정',sub:'줄임말 건요 · 6칸/초',img:'h_fy',lines:['변신: 40라운드 이후 준비 시간에 돌 하나를 4단 타워로 변경','후보: 육·해·공참모총장 + 일반 타워 4단 8종 (꿍스 제외)','변신하면 요정은 사라짐','40라운드 전에는 능력 없음']}];
 (function(){const hl=$('hlist');for(const h of HEROES){const c=document.createElement('div');c.className='hc';const hh=document.createElement('div');hh.className='hh';const i=document.createElement('img');i.src=ART[h.img];const d=document.createElement('div');const b=document.createElement('b');b.textContent=h.name;const sm=document.createElement('small');sm.textContent=h.sub;d.append(b,sm);hh.append(i,d);const ul=document.createElement('ul');for(const t of h.lines){const li=document.createElement('li');li.textContent=t;ul.append(li)}c.append(hh,ul);hl.append(c)}
@@ -691,7 +691,7 @@ function start(){JJ.sel=false;jjAbs=false;jjTf=0;tfClose();wave=ready;phase='fig
 const JJB=['짬타이거','#f59e0b',10,2.5,1,'one'];let JJ=null,jjAbs=false,jjB=-1,jjTf=0,jjTk=null,bossWk=0;
 const HERO={jj:{n:'짬타이거',s:'짬타',e:'🐯',im:'jj',lane:0,v:5,r:2.5,sum:''},
  ow:{n:'당직사관 부엉이',s:'붱',e:'🦉',im:'h_ow',lane:0,v:5,r:3.5,col:'#f59e0b',sum:'주변 3.5칸 타워 공격력 ×1.3'},
- bo:{n:'초소멧돼지',s:'초멧',e:'🐗',im:'h_bo',lane:1,v:3,r:1.2,col:'#b45309',sum:'1.5초마다 주변 몹을 1칸 밀치고 3초간 받는 피해 +20%'},
+ bo:{n:'초소멧돼지',s:'초멧',e:'🐗',im:'h_bo',lane:1,v:3,r:2,col:'#b45309',sum:'1.5초마다 주변 2칸 몹을 2칸 밀치고(라인보스 1칸) 3초간 받는 피해 +20%'},
  sn:{n:'PX달팽이',s:'달팽',e:'🐌',im:'h_sn',lane:1,v:2,r:3.5,col:'#38bdf8',sum:'주변 3.5칸 몹 이동속도 −30%'},
  fy:{n:'건빵 별사탕 요정',s:'건요',e:'🧚',im:'h_fy',lane:0,v:6,r:0,sum:'40라운드 클리어 후 돌 하나를 4단 타워로 변신'}};
 const HK=Object.keys(HERO);
@@ -784,7 +784,7 @@ function step(dt){
  for(const t of Object.values(cell))if(t.g==19&&!food&&!t.temp&&!t.rock)for(const m of mob)if(Math.hypot(m.x-t.a,m.y-t.b)<=5)m.kc=.2;
  for(const k in cell){const t=cell[k];if(t.rock)continue;if(t.g==19&&!food){if(!t.sub)t.sub=[16,17,18].map(g=>({g,lv:1,a:t.a,b:t.b,cd:0,tg:aim(g),k:2,ramp:0,n:0,mf:0}));for(const q of t.sub){q.a=t.a;q.b=t.b;q.mf-=dt;if((q.cd-=dt)<=0)hit(q);if(q.mf>0)t.mf=.07}continue}if((t.cd-=dt)<=0)hit(t)}
  if(!food&&JJ.h=='jj'){JJ.a=JJ.x;JJ.b=JJ.y;JJ.k=1+jjR()*JJ.kills;JJ.mf-=dt;if((JJ.cd-=dt)<=0)hit(JJ)}
- bossWk-=dt;if(!food&&JJ.h=='bo'&&!JJ.gone){if(bossHp>0&&Math.hypot(BX-JJ.x,BY-JJ.y)-BN/2<=1.2)bossWk=3;JJ.pc-=dt;if(JJ.pc<=0){JJ.pc=1.5;let any=false;for(const m of mob)if(m.h>0&&Math.hypot(m.x-JJ.x,m.y-JJ.y)<=1.2){m.wk=3;if(m.i>0){m.i--;m.x=m.path[m.i][0];m.y=m.path[m.i][1]}any=true}if(any&&fx.length<40)fx.push({x:JJ.x,y:JJ.y,l:.22,t0:.22,de:0,dur:.22,c:'#d97706',k:1,big:1})}}
+ bossWk-=dt;if(!food&&JJ.h=='bo'&&!JJ.gone){if(bossHp>0&&Math.hypot(BX-JJ.x,BY-JJ.y)-BN/2<=2)bossWk=3;JJ.pc-=dt;if(JJ.pc<=0){JJ.pc=1.5;let any=false;for(const m of mob)if(m.h>0&&Math.hypot(m.x-JJ.x,m.y-JJ.y)<=2){m.wk=3;if(m.i>0){m.i=Math.max(0,m.i-(m.line?1:2));m.x=m.path[m.i][0];m.y=m.path[m.i][1]}any=true}if(any&&fx.length<40)fx.push({x:JJ.x,y:JJ.y,l:.22,t0:.22,de:0,dur:.22,c:'#d97706',k:1,big:1})}}
  for(const m of mob){m.f-=dt;if(m.h<=0&&!m.out&&m.by&&!m.cr){m.cr=1;JJ.kills++}if(m.h<=0&&!m.out&&fx.length<40){fx.push({x:m.x,y:m.y,l:.22,t0:.22,de:0,dur:.22,c:m.line?'#fbbf24':'#fff',k:1,big:m.line});sfx('kill')}}
  for(const t of Object.values(cell))t.mf-=dt;bossF-=dt;
  mob=mob.filter(m=>m.h>0);
