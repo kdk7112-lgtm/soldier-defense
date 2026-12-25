@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta name="app-build" content="v99-20261225173800">
+<meta name="app-build" content="v100-20261225180317">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>꿍스의 대모험</title>
 <meta name="claude:search" content="1~4인 협동 타워 디펜스 게임. 보석을 뽑아 미로를 만들고, 5라운드마다 나오는 중앙 보스를 함께 잡는다. 보석타워 방식의 모바일용 시제품.">
@@ -1389,17 +1389,15 @@ function useQ(k){const m=mq[k];if(!m||m.u||st!='play'||paused||!hero)return;m.u=
   for(let j=0;j<8;j++)fxs.push({k:'boom',x:camX+30+R()*(VW-60),y:30+R()*(VH-60),t:.35+j*.06});fxText(hero.x,hero.y-26,'💣 쾅!','#ffd23a',1.5)}
  else if(i==8){crit=15;fxText(hero.x,hero.y-26,'🎯 치명타 15초','#ffd23a',1.2)}
  else if(i==9){snk=20;fxText(hero.x,hero.y-26,'🍖 펫 2배 20초','#ffb36b',1.2)}
- const b=qEl.children[k];if(b)b.classList.add('u');if(i==6||i==8||i==9){if(b)b.classList.remove('u'),b.style.pointerEvents='none',b.style.opacity='.75'}}
+ const b=qEl.children[k];if(b)b.style.display='none'}
 // 상점
 const shEl=document.createElement('div');shEl.id='hzs';shEl.hidden=true;let shCb=null,shMsg='';
 ['touchmove','touchstart','pointerdown'].forEach(t=>shEl.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
 function shopOpen(cb){shCb=cb||null;shMsg='';(on?wrap:document.body).appendChild(shEl);shEl.className=on?'':'bd';shEl.hidden=false;shopDraw()}
-function shopDraw(){const rows=IT.slice(1).map((t,k)=>{const id=k+1,n=prog.inv[id]|0;return `<div class="sr"><b class="si">${t.ic}</b><div class="st"><b>${t.n}</b> <em>${t.a?'자동':'수동'}</em> <span class="sh">보유 ${n}</span><br><small>${t.d}</small></div><button data-b="${id}" class="hzb">${t.g?'💎'+t.g:'🪙'+t.c}</button></div>`}).join('');
- shEl.innerHTML=`<div class="sc"><h3>🛒 상점</h3><div class="sw">🪙 ${prog.coin.toLocaleString()} · 💎 ${prog.gem}${dblOn()?`<br><small>🪙 2배 적용 중 · ${Math.ceil((prog.dbl-Date.now())/60000)}분 남음</small>`:''}</div><div class="sd">${shMsg}</div><div class="sl">${rows}</div><div class="sf"><button id="shc" class="hzb sub">🪙 +1,000 (테스트)</button><button id="shg" class="hzb sub">💎 +100 (테스트)</button><button id="shx" class="hzb">닫기</button></div><small class="sn">※ 테스트 중에는 보석이 무료예요 · 정식 때 결제로 바뀌어요</small></div>`;
+function shopDraw(){const rows=IT.slice(1).map((t,k)=>{const id=k+1,n=prog.inv[id]|0;return `<div class="sr"><b class="si">${t.ic}</b><div class="st"><b>${t.n}</b> <em>${t.a||t.nos?'자동':'수동'}</em> <span class="sh">보유 ${n}</span><br><small>${t.d}</small></div><button data-b="${id}" class="hzb">${t.g?'💎'+t.g:'🪙'+t.c}</button></div>`}).join('');
+ shEl.innerHTML=`<div class="sc"><h3>🛒 상점</h3><div class="sw">🪙 ${prog.coin.toLocaleString()} · 💎 ${prog.gem}${dblOn()?`<br><small>🪙 2배 적용 중 · ${Math.ceil((prog.dbl-Date.now())/60000)}분 남음</small>`:''}</div><div class="sd">${shMsg}</div><div class="sl">${rows}</div><div class="sf"><button id="shx" class="hzb">닫기</button></div><small class="sn">💎 보석 충전(결제)은 준비 중이에요</small></div>`;
  shEl.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const id=+b.dataset.b,t=IT[id];if(t.g){if(prog.gem<t.g){shMsg='💎 보석이 부족해요';return shopDraw()}prog.gem-=t.g}else{if(prog.coin<t.c){shMsg='🪙 코인이 부족해요';return shopDraw()}prog.coin-=t.c}
   prog.inv[id]=(prog.inv[id]|0)+1;pSave();shMsg=t.ic+' '+t.n+' 구매!';shopDraw()});
- $('shg').onclick=()=>{prog.gem+=100;pSave();shMsg='💎 +100 지급 (테스트)';shopDraw()};
- $('shc').onclick=()=>{prog.coin+=1000;pSave();shMsg='🪙 +1,000 지급 (테스트)';shopDraw()};
  $('shx').onclick=()=>{shEl.hidden=true;const c=shCb;shCb=null;if(c)c();if(on&&st=='map')drawMap()}}
 $('shopb').onclick=()=>shopOpen();
 // 라운드 시작 전 아이템 선택
