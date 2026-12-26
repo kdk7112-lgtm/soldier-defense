@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta name="app-build" content="v125-261226120536">
+<meta name="app-build" content="v127-261226163320">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>꿍스의 대모험</title>
 <meta name="claude:search" content="1~4인 협동 타워 디펜스 게임. 보석을 뽑아 미로를 만들고, 5라운드마다 나오는 중앙 보스를 함께 잡는다. 보석타워 방식의 모바일용 시제품.">
@@ -1269,7 +1269,7 @@ function update(dt){
   if(hero.cd<=0){const c=[];for(const m of mobs){const d=Math.hypot(m.x-hero.x,m.y-hero.y);if(d<CH().rg)c.push([d,m])}
   if(boss.on&&!boss.dead){const d=Math.hypot(boss.x-hero.x,boss.y-hero.y)-40;if(d<CH().rg)c.push([d,boss])}
   c.sort((p,q)=>p[0]-q[0]);const tgs=c.slice(0,NT).map(p=>p[1]);
-  if(tgs.length){hero.cd=.4*CH().cd*(ph('ow')?1-(snk>0?.36:.2)*PKm():1);hero.sh=.35;const dm=BAL.heroBase*CH().atk*HG.atk*AM()*petAtk();if(Math.abs(tgs[0].x-hero.x)>5)hero.fl=tgs[0].x>hero.x?1:-1;const mx=hero.x+hero.fl*18,my=hero.y-4;fxs.push({k:'flash',x:mx,y:my,t:.09});if(!CH().cone)sfx(cid()=='art'?'rkL':cid()=='sniper'?'snipe':'gun');if(CH().cone)zapCone(mx,my,dm);else for(const tg of tgs)pb.push(CH().sr?{x:mx,y:my,tg,dmg:dm,sp:360,life:1.4,vx:hero.fl,vy:0,rk:1}:{x:mx,y:my,tg,dmg:dm,sp:560,life:.5,vx:hero.fl,vy:0});if(!CH().cone)fxs.push({k:'shell',x:hero.x,y:hero.y-4,vx:-hero.fl*(30+R()*20),vy:-50-R()*30,g:260,t:.5})}}
+  if(tgs.length){hero.cd=.4*CH().cd*(ph('ow')?1-(snk>0?.36:.2)*PKm():1);hero.sh=.35;const dm=BAL.heroBase*CH().atk*HG.atk*AM()*petAtk()*(CH().cone?[1,1.3,1.6][NT-1]||1:1);if(Math.abs(tgs[0].x-hero.x)>5)hero.fl=tgs[0].x>hero.x?1:-1;const mx=hero.x+hero.fl*18,my=hero.y-4;fxs.push({k:'flash',x:mx,y:my,t:.09});if(!CH().cone)sfx(cid()=='art'?'rkL':cid()=='sniper'?'snipe':'gun');if(CH().cone)zapCone(mx,my,dm);else for(const tg of tgs)pb.push(CH().sr?{x:mx,y:my,tg,dmg:dm,sp:360,life:1.4,vx:hero.fl,vy:0,rk:1}:{x:mx,y:my,tg,dmg:dm,sp:560,life:.5,vx:hero.fl,vy:0});if(!CH().cone)fxs.push({k:'shell',x:hero.x,y:hero.y-4,vx:-hero.fl*(30+R()*20),vy:-50-R()*30,g:260,t:.5})}}
  for(const b of pb){const t=b.tg,dx=t.x-b.x,dy=t.y-b.y,d=Math.hypot(dx,dy)||1,s=b.sp*dt;b.life-=dt;
   if(d<=s+5||b.life<=0){b.done=1;if(d<=s+9&&t.hp>0&&!t.dead){const w=t.wk>0,dm=b.dmg*(w?1+(snk>0?.6:.3)*PKm():1);t.hp-=dm;t.fl=.1;petHit(t);sfx(b.rk?'boom':b.tu?'hitg':cid()=='sniper'?'hitS':'hitg');
     for(let i=0;i<4;i++)fxs.push({k:'spark',x:t.x,y:t.y-3,vx:(R()-.5)*120,vy:(R()-.8)*80,g:200,t:.2+R()*.1});
@@ -1418,7 +1418,7 @@ function draw(){const d=DPR*sc;cx.setTransform(d,0,0,d,0,0);
   {const ccx=gx0+(gx1-gx0)*pr,ccy=py-Math.abs(Math.sin(tm*8))*1.2,fi=FIM[cid()];if(fi&&fi.naturalWidth){const cr=10.5;cx.beginPath();cx.arc(ccx,ccy,cr+1.2,0,7);cx.fillStyle='#fff';cx.fill();cx.lineWidth=1.6;cx.strokeStyle='#d9a441';cx.stroke();cx.drawImage(fi,ccx-cr,ccy-cr,cr*2,cr*2)}else if(hok(UI.coinI)){const cr=8.5;cx.drawImage(UI.coinI,ccx-cr,ccy-cr,cr*2,cr*2)}}}}
 }
 const PK='hz:prog',GT={10:{m:'gem',t:40},20:{m:'gem',t:60},30:{m:'gem',t:80},40:{m:'gem',t:100},50:{m:'mid',t:50},60:{m:'mid',t:70},70:{m:'mid',t:100},80:{m:'quad',t:50},90:{m:'quad',t:100}};
-let prog={max:1,gate:{},pet:null};try{const q=JSON.parse(localStorage.getItem(PK));if(q&&q.max>=1){prog=q;prog.gate=prog.gate||{}}}catch(e){}
+let prog={max:1,gate:{},pet:null};function fixMax(){if(prog&&prog.max>=10&&prog.max<=90&&prog.max%10==0)prog.max+=1};try{const q=JSON.parse(localStorage.getItem(PK));if(q&&q.max>=1){prog=q;prog.gate=prog.gate||{}}}catch(e){}fixMax();
 const pSave=()=>{try{localStorage.setItem(PK,JSON.stringify(prog))}catch(e){}advBump();if(window.acctPush)acctPush()};
 /* ----- 상점 · 아이템 ----- */
 const IT=[null,
@@ -1560,7 +1560,7 @@ function infoOf(r){let h,bs=[];
  if(r>prog.max)h=`🔒 <b>${r}라</b><br><small>앞 라운드를 먼저 클리어하세요</small>`;
  else if(r==100&&prog.max>100){h=`<b>🏃 끝없이 달리기</b> · 최고 <b>${prog.ed}m</b><br><small>보스를 쓰러뜨리며 멀리 달려요 · ${tkL(r)}</small>`;bs.push(['go','▶ 끝없이 도전',''])}
  else if(r==100){h=`<b>👑 100라 · 최종 보스</b><br><small>가장 강한 보스예요 · ${tkL(r)}</small>`;bs.push(['go','▶ 최종 도전',''])}
- else if(r%10==0){const c=GT[r],g=prog.gate[r];h=`<b>${r}라 관문</b> · 타워 디펜스 <b>${c.t}라 클리어</b><br><small>${g?'이전 결과: '+(g.a+g.h+g.s?`버프 ${g.a+g.h+g.s}개`:'버프 없음'):'클리어 시 버프 1개 · 생명 20↑ 남기면 버프 2개'}</small>`;bs.push(['gate','▶ 관문 도전',''])}
+ else if(r%10==0){const c=GT[r],g=prog.gate[r];h=`<b>${r}라 관문</b> · 타워 디펜스 <b>${c.t}라 클리어</b><br><small>${g?'이전 결과: '+(g.a+g.h+g.s?`버프 ${g.a+g.h+g.s}개`:'버프 없음'):'클리어 시 버프 1개 · 생명 20↑ 남기면 버프 2개'}<br>버프 없이 다음 라운드로 갈 수 있어요</small>`;bs.push(['gate','▶ 관문 도전',''])}
  else{setEq(r);h=`<b>ROUND ${r}</b> <small>· ${tkL(r)}</small><br><small>내 공격 ×${HG.atk.toFixed(1)} · 체력 ×${HG.hp.toFixed(1)} · 속도 ×${HG.spd.toFixed(2)}</small>`;bs.push(['go','▶ 시작',''])}
  return [h,bs]}
 function showInfo(){const [h,bs]=infoOf(msel);infoEl.hidden=false;infoEl.innerHTML=`<div class="hzt">${h}</div>`+(bs.length?`<div class="hzbs">${bs.map(b=>`<button data-a="${b[0]}" class="hzb ${b[2]}">${b[1]}</button>`).join('')}</div>`:'');
@@ -1611,7 +1611,7 @@ function showMap(){lv();endRd();paused=false;pw.hidden=true;st='map';hero=null;p
 const bB=(id,t,c)=>`<button id="${id}" class="hzb ${c||''}">${t}</button>`;
 function panel(k){if(!k){pn.hidden=true;return}pn.hidden=false;
  if(k=='fail'){tkCharge();const er=endl?endlFin():null,rmv=rm;const rf2=endRd();pSave();pn.innerHTML=`<h3>${er?'🏃 끝없이 달리기 종료':'💥 실패'}</h3><p>${er?`📏 ${er.d}m · 최고 ${prog.ed}m${er.nw?' 🎉 신기록!':''}`:`ROUND ${round} · 처치 ${kills}`}<br>🪙 +${rc}${rmv<1?` <small>(반복 ×${rmv})</small>`:''}${er&&er.nw&&er.tp?' <small>(신기록 보너스 포함)</small>':''}<br>🎫 -1 (남은 ${prog.tk}/5)${rf2?`<br><small>↩️ 안 쓴 아이템 ${rf2}개 돌려받음</small>`:''}</p>${bB('hzre','↻ 다시 도전')}${bB('hzsh','🛒 상점','sub')}${bB('hzch','👤 캐릭터','sub')}${bB('hzpe','🐾 펫','sub')}${bB('hzho','🗺️ 지도','sub')}`;$('hzre').onclick=()=>go2(round);$('hzho').onclick=()=>{panel(null);showMap()}}
- else if(k=='clear'){if(ph('jj')&&prog.pk&&round==prog.max)prog.pk.k+=kills;prog.max=Math.max(prog.max,round+1);earn(20+round);const rmv=rm;const rf2=endRd();pSave();const ct=`🪙 +${rc}`+(rmv<1?` <small>(반복 ×${rmv})</small>`:'')+(rf2?`<br><small>↩️ 안 쓴 아이템 ${rf2}개 돌려받음</small>`:'');
+ else if(k=='clear'){if(ph('jj')&&prog.pk&&round==prog.max)prog.pk.k+=kills;prog.max=Math.max(prog.max,round+((round%10==9&&round<99)?2:1));earn(20+round);const rmv=rm;const rf2=endRd();pSave();const ct=`🪙 +${rc}`+(rmv<1?` <small>(반복 ×${rmv})</small>`:'')+(rf2?`<br><small>↩️ 안 쓴 아이템 ${rf2}개 돌려받음</small>`:'');
   const home=()=>{$('hzho').onclick=()=>{panel(null);showMap()}};
   if(round==100){pn.innerHTML=`<h3>👑 꿍스의 대모험 클리어!</h3><p>100라 최종 보스를 쓰러뜨렸어요!<br><small>랭킹에 기록됐어요</small><br>${ct}</p>${bB('hzrk','🏆 랭킹 보기')}${bB('hzsh','🛒 상점','sub')}${bB('hzch','👤 캐릭터','sub')}${bB('hzpe','🐾 펫','sub')}${bB('hzho','🗺️ 지도로','sub')}`;home();$('hzrk').onclick=()=>{panel(null);showMap();showRank()}}
   else if(GT[round+1]){pn.innerHTML=`<h3>🏆 ${round}라 클리어!</h3><p><b>${round+1}라 관문</b>이 열렸어요<br><small>타워 디펜스 ${GT[round+1].t}라를 클리어하면 버프를 받아요</small><br>${ct}</p>${bB('hzsh','🛒 상점','sub')}${bB('hzch','👤 캐릭터','sub')}${bB('hzpe','🐾 펫','sub')}${bB('hzho','🗺️ 지도로')}`;home()}
@@ -1619,9 +1619,9 @@ function panel(k){if(!k){pn.hidden=true;return}pn.hidden=false;
   else{pn.innerHTML=`<h3>🏆 ROUND ${round} 클리어!</h3><p>${ct} · 처치 ${kills} · 남은 체력 ${Math.ceil(hero.hp)}</p>${bB('hznx','다음 라운드 ▶')}${bB('hzsh','🛒 상점','sub')}${bB('hzch','👤 캐릭터','sub')}${bB('hzpe','🐾 펫','sub')}${bB('hzho','🗺️ 지도','sub')}`;$('hznx').onclick=()=>go2(round+1);home()}}}
 function gateResult(res){const r=gateR,c=GT[r]||{t:'?'};st='gate';mapEl.hidden=true;infoEl.hidden=true;pn.hidden=false;
  const pet=res.hero?petName(res.hero):null;
- if(!res.win){pn.innerHTML=`<h3>💥 ${r}라 관문 실패</h3><p>타워 디펜스 ${c.t}라 클리어 실패<br><small>다음 라운드로 갈 수는 있지만 버프는 없어요</small></p>${bB('gre','↻ 다시 도전')}${bB('gnx','다음으로 ▶ (버프 없음)','sub')}${bB('gmp','🗺️ 지도','sub')}`;
+ if(!res.win){pn.innerHTML=`<h3>💥 ${r}라 관문 실패</h3><p>타워 디펜스 ${c.t}라 클리어 실패<br><small>다음 라운드는 이미 열려 있어요 (버프 없이 진행 가능)</small></p>${bB('gre','↻ 다시 도전')}${bB('gmp','🗺️ 지도','sub')}`;
   $('gre').onclick=()=>startGate(r);$('gmp').onclick=()=>{pn.hidden=true;showMap()};
-  $('gnx').onclick=()=>{prog.gate[r]={a:0,h:0,s:0};prog.max=Math.max(prog.max,r+1);pSave();recalc();pn.hidden=true;showMap()};return}
+  return}
  const gcn=earn(100),need=res.lives>=20?2:1,pk={a:0,h:0,s:0};let n=0;
  const rend=()=>{if(n<need){pn.innerHTML=`<h3>🏆 ${r}라 관문 클리어!</h3><p>❤️ ${res.lives} 남김 · 🪙+${gcn} · 버프 <b>${need}개</b> 선택 (${n}/${need})${need==2?'<br><small>생명 20개 이상 → 보너스 1개!</small>':''}</p>${bB('ba','⚔️ 공격력 +30%')}${bB('bh','❤️ 체력 +25%')}${bB('bs','👟 속도 +5%')}`;
    $('ba').onclick=()=>{pk.a++;n++;rend()};$('bh').onclick=()=>{pk.h++;n++;rend()};$('bs').onclick=()=>{pk.s++;n++;rend()}}
@@ -1646,7 +1646,7 @@ function close(lb){lv();endRd();paused=false;pw.hidden=true;on=false;cancelAnima
 $('hzb').onclick=()=>open();$('hzx').onclick=()=>{if(st=='play'){if(paused&&!pw.hidden){pauseClose()}else pauseOpen(false)}else if(st=='clear'||st=='fail'){pn.hidden=true;showMap()}else if(st=='map')close(true)};
 setInterval(()=>{if(on&&st=='map'){const e=$('hztk'),f=$('hztm');if(e){const q=tkP();e.textContent=q[0];if(f)f.textContent=q[1]}}},1000);addEventListener('pagehide',()=>{if(on)lv()});
 [pn,pw,shEl,piEl,chEl,ptEl,ar,infoEl,qEl].forEach(ep);
-window.HZ={gr:r=>gateReward(r),fuse:n=>petFuse(n),pet:()=>({pet:prog.pet,pets:prog.pets,fu:prog.fu,ft:prog.ft,set:petSet(),k:PKm()}),tk:()=>({tk:prog.tk,tkT:prog.tkT}),hurt:d=>hurt(d),rm:()=>rm,bn:()=>bn,mx:()=>maxD,setProg:o=>{if(o&&o.max>=1){prog=o;prog.gate=prog.gate||{};nP();recalc();try{localStorage.setItem(PK,JSON.stringify(prog))}catch(e){}}},b:()=>boss,h:()=>hero,st:()=>st,prog:()=>prog,idle:()=>!on||st=='map',gateDone:res=>{open(()=>gateResult(res))}};
+window.HZ={gr:r=>gateReward(r),fuse:n=>petFuse(n),pet:()=>({pet:prog.pet,pets:prog.pets,fu:prog.fu,ft:prog.ft,set:petSet(),k:PKm()}),tk:()=>({tk:prog.tk,tkT:prog.tkT}),hurt:d=>hurt(d),rm:()=>rm,bn:()=>bn,mx:()=>maxD,setProg:o=>{if(o&&o.max>=1){prog=o;prog.gate=prog.gate||{};fixMax();nP();recalc();try{localStorage.setItem(PK,JSON.stringify(prog))}catch(e){}}},b:()=>boss,h:()=>hero,st:()=>st,prog:()=>prog,idle:()=>!on||st=='map',gateDone:res=>{open(()=>gateResult(res))}};
 {let auto=true;const lb=$('lobby');const tryAuto=()=>{if(auto&&!lb.hidden){auto=false;open()}};new MutationObserver(tryAuto).observe(lb,{attributes:true,attributeFilter:['hidden']});tryAuto()}
 addEventListener('resize',()=>{if(on)layout()});addEventListener('orientationchange',()=>setTimeout(()=>{if(on)layout()},200));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&on&&st=='play'){/* 자동 일시정지: 루프가 멈춤 */last=performance.now()}});
