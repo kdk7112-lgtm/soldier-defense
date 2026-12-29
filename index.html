@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta name="app-build" content="v180-12292221">
+<meta name="app-build" content="v181-12292237">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>꿍스의 대모험</title>
 <meta name="claude:search" content="1~4인 협동 타워 디펜스 게임. 보석을 뽑아 미로를 만들고, 5라운드마다 나오는 중앙 보스를 함께 잡는다. 보석타워 방식의 모바일용 시제품.">
@@ -1435,7 +1435,7 @@ function draw(){const d=DPR*sc;cx.setTransform(d,0,0,d,0,0);
 cx.restore()
 }
 const PK='hz:prog',GT={10:{m:'gem',t:40},20:{m:'gem',t:60},30:{m:'gem',t:80},40:{m:'gem',t:100},50:{m:'mid',t:50},60:{m:'mid',t:70},70:{m:'mid',t:100},80:{m:'quad',t:50},90:{m:'quad',t:100}};
-let prog={max:1,gate:{},pet:null,rv:RV,gem:0};function fixMax(){if(prog&&prog.max>=10&&prog.max<=90&&prog.max%10==0)prog.max+=1};try{const q=JSON.parse(localStorage.getItem(PK));if(q&&q.max>=1&&q.rv===RV){prog=q;prog.gate=prog.gate||{}}}catch(e){}if(GEM_START&&!prog.gs){prog.gem=(prog.gem|0)+GEM_START;prog.gs=1;try{localStorage.setItem(PK,JSON.stringify(prog))}catch(e){}}fixMax();
+let prog={max:1,gate:{},pet:null,rv:RV,gem:0};function fixMax(){if(prog&&prog.max>=10&&prog.max<=90&&prog.max%10==0)prog.max+=1};try{const q=JSON.parse(localStorage.getItem(PK));if(q&&q.max>=1&&q.rv===RV){prog=q;prog.gate=prog.gate||{}}}catch(e){}if(GEM_START&&(prog.gs|0)<2){prog.gem=(prog.gem|0)+GEM_START;prog.gs=2;try{localStorage.setItem(PK,JSON.stringify(prog))}catch(e){}}fixMax();
 const pSave=()=>{try{localStorage.setItem(PK,JSON.stringify(prog))}catch(e){}advBump();if(window.acctPush)acctPush()};
 /* ----- 상점 · 아이템 ----- */
 const IT=[null,
