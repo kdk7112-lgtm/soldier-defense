@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta name="app-build" content="v179-12292216">
+<meta name="app-build" content="v180-12292221">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>꿍스의 대모험</title>
 <meta name="claude:search" content="1~4인 협동 타워 디펜스 게임. 보석을 뽑아 미로를 만들고, 5라운드마다 나오는 중앙 보스를 함께 잡는다. 보석타워 방식의 모바일용 시제품.">
@@ -1120,7 +1120,7 @@ function avoidOv(A,B){if(A.hidden||B.hidden)return;const cv=$('c'),mn=cv.offsetT
  const nt=up.offsetTop+up.offsetHeight+4;
  if(nt+lo.offsetHeight<=mx)lo.style.top=nt+'px';else up.style.top=Math.max(mn,lo.offsetTop-up.offsetHeight-4)+'px'}
 function placeBubble(el,t,above){const cv=$('c'),cw=cv.clientWidth,ch=cv.clientHeight,bw=el.offsetWidth,bh=el.offsetHeight,x0=cv.offsetLeft+(t.a*S+S/2)*cw/312,yT=cv.offsetTop+t.b*S*ch/408,yB=yT+S*ch/408;let tp=above?yT-bh-6:yB+6;if(above&&tp<cv.offsetTop+2)tp=yB+6;if(!above&&tp+bh>cv.offsetTop+ch)tp=yT-bh-6;el.style.top=Math.max(cv.offsetTop+2,tp)+'px';el.style.left=Math.max(cv.offsetLeft+2,Math.min(x0-bw/2,cv.offsetLeft+cw-bw-2))+'px'}
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+function loop(now){if(now-(loop.f||0)<15)return requestAnimationFrame(loop);loop.f=now;const dt=Math.min(.05,(now-last)/1000);last=now;
  const p=paused();$('cover').hidden=!p;$('resume').hidden=!pz;
  if(p){$('pzt').textContent=pz?'':'다른 플레이어가 멈췄어요';return requestAnimationFrame(loop)}
  jjMove(dt);if(phase=='build'&&prevPh!='build'){JJ.sel=false;jjAbs=false;jjTf=0;tfClose()}
@@ -1998,7 +1998,7 @@ const dIc=new Image();dIc.src="data:image/webp;base64,UklGRohsAABXRUJQVlA4WAoAAA
 const DIX={gungs:2,sniper:2,art:0,zui:2};
 function dIcon(){const c=cid();if(dIcK==c)return;const ix=DIX[c]|0,q=DID[c]&&DID[c][ix];if(!hok(dIc)||!hok(q))return;dIcK=c;const cv=document.createElement('canvas');cv.width=cv.height=320;const g=cv.getContext('2d');g.drawImage(dIc,0,0,320,320);g.save();g.beginPath();g.arc(160,160,124,0,7);g.clip();const m=DMD[c][ix],sc=Math.min(200/m[0],200/m[1]);g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=8;g.shadowOffsetY=3;g.drawImage(q,160-m[0]*sc/2,166-m[1]*sc/2,m[0]*sc,m[1]*sc);g.restore();dEl.style.backgroundImage='url('+cv.toDataURL()+')'}
 function dTick(){skTick();dIcon();const show=st=='play'&&hero&&!paused&&skOK(0);const c=show?Math.ceil(hero.dcd||0):0,key=(show?1:0)+':'+c;if(key==dLast)return;dLast=key;dEl.style.display=show?'block':'none';dEl.classList.toggle('cd',c>0);dEl.textContent=c>0?String(c):'';dEl.style.opacity='1'}
-function loop(t){if(!on)return;raf=requestAnimationFrame(loop);wrap.classList.toggle('pz',st=='play');qTick();dTick();const dt=Math.min(.05,(t-last)/1000||0);last=t;update(dt);draw()}
+function loop(t){if(!on)return;raf=requestAnimationFrame(loop);if(t-(loop.f||0)<15)return;loop.f=t;wrap.classList.toggle('pz',st=='play');qTick();dTick();const dt=Math.min(.05,(t-last)/1000||0);last=t;update(dt);draw()}
 function open(after){layout();on=true;st='map';hero=null;round=1;el.hidden=false;$('lobby').hidden=true;showMap();advBump();if(typeof after=='function')after();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 function close(lb){lv();endRd();paused=false;pw.hidden=true;on=false;cancelAnimationFrame(raf);el.hidden=true;jv={x:0,y:0};kn.style.transform='none';if(lb!==false){$('lobby').hidden=false;document.body.className='st2'}}
 $('hzb').onclick=()=>open();$('hzx').onclick=()=>{if(st=='play'){if(paused&&!pw.hidden){pauseClose()}else pauseOpen(false)}else if(st=='clear'||st=='fail'){pn.hidden=true;showMap()}else if(st=='map')close(true)};
