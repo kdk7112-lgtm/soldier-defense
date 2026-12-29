@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta name="app-build" content="v176-12292038">
+<meta name="app-build" content="v177-12292155">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>꿍스의 대모험</title>
 <meta name="claude:search" content="1~4인 협동 타워 디펜스 게임. 보석을 뽑아 미로를 만들고, 5라운드마다 나오는 중앙 보스를 함께 잡는다. 보석타워 방식의 모바일용 시제품.">
@@ -1542,7 +1542,7 @@ function cxOpen(cb){cxCb=cb||null;(on?wrap:document.body).appendChild(cxEl);cxEl
 function cxDraw(msg){cxEl.innerHTML=`<div class="cxb"><div class="cxh"><b>🪙 코인 환전</b><button id="cxx" class="zbt" aria-label="닫기">✖</button></div><div class="cxc"><i class="pl">🪙 ${prog.coin.toLocaleString()}</i><i class="pl g">💎 ${prog.gem.toLocaleString()}</i></div><div class="cxm">${msg||'💎를 코인으로 바꿔요 · 많이 바꿀수록 보너스'}</div>${GMX.map(([g,c])=>`<div class="zrow"><b class="zn4">🪙 ${c.toLocaleString()}</b><small class="cxs">${g==10?'기본 비율':'+'+Math.round((c/(g*100)-1)*100)+'% 보너스'}</small><button class="zbt${prog.gem>=g?' rdy':''}" data-cx="${g}:${c}">💎 ${g}</button></div>`).join('')}</div>`;
  $('cxx').onclick=()=>{cxEl.hidden=true;cxRef();const c=cxCb;cxCb=null;if(c)c()};
  cxEl.querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>{const [g,c]=b.dataset.cx.split(':').map(Number);if(prog.gem<g){cxDraw('💎 보석이 부족해요');return}prog.gem-=g;prog.coin+=c;pSave();cxDraw('🪙 +'+c.toLocaleString()+' 환전 완료!');cxRef()})}
-const TKP=10;
+const TKP=10,TK_FREE=true;
 const tcEl=document.createElement('div');tcEl.id='hztc';tcEl.hidden=true;ep(tcEl);['touchmove','touchstart','pointerdown'].forEach(t=>tcEl.addEventListener(t,e=>e.stopPropagation(),{passive:true}));let tcCb=null;
 function tcOpen(cb){tcCb=cb||null;(on?wrap:document.body).appendChild(tcEl);tcEl.className=on?'':'bd';tcEl.hidden=false;tcDraw('')}
 function tcDraw(msg){tkTick();const n=prog.tk,miss=5-n,full=miss<=0,P=TKP,bn=prog.tkB>0?' (+'+prog.tkB+')':'';
@@ -1952,7 +1952,7 @@ function drawMap(){const mx=Math.min(prog.max,101);
  mapEl.innerHTML=s;
  mapEl.querySelectorAll('[data-r]').forEach(g=>g.onclick=()=>{msel=+g.dataset.r;drawMap()});
  mapEl.querySelectorAll('[data-pg]').forEach(g=>g.onclick=()=>{mpage=+g.dataset.pg;msel=Math.min(Math.max(10*mpage+1,Math.min(prog.max,10*mpage+10)),10*mpage+10);drawMap()});
- mapEl.querySelectorAll('[data-act]').forEach(g=>g.onclick=()=>{if(g.dataset.act=='td')close(true);else if(g.dataset.act=='rank')showRank();else if(g.dataset.act=='shop')shopOpen();else if(g.dataset.act=='char')charOpen();else if(g.dataset.act=='pet')petOpen();else if(g.dataset.act=='rw')rwOpen();else if(g.dataset.act=='aud')audOpen();else if(g.dataset.act=='tkx')tcOpen(()=>drawMap());else if(g.dataset.act=='cx')cxOpen(()=>drawMap());else if(g.dataset.act=='gx')shopOpen(null,'gm')});
+ mapEl.querySelectorAll('[data-act]').forEach(g=>g.onclick=()=>{if(g.dataset.act=='td')close(true);else if(g.dataset.act=='rank')showRank();else if(g.dataset.act=='shop')shopOpen();else if(g.dataset.act=='char')charOpen();else if(g.dataset.act=='pet')petOpen();else if(g.dataset.act=='rw')rwOpen();else if(g.dataset.act=='aud')audOpen();else if(g.dataset.act=='tkx'){if(TK_FREE){tkTick();if(prog.tk>=5)toast('🎫 도전권이 이미 가득 찼어요');else{prog.tk=5;prog.tkT=Date.now();pSave();toast('🎫 도전권이 가득 채워졌어요');drawMap()}}else tcOpen(()=>drawMap())}else if(g.dataset.act=='cx')cxOpen(()=>drawMap());else if(g.dataset.act=='gx')shopOpen(null,'gm')});
  showInfo()}
 function showMap(){lv();endRd();paused=false;pw.hidden=true;st='map';hero=null;pn.hidden=true;mapEl.hidden=false;const m=Math.min(prog.max,100);mpage=Math.floor((m-1)/10);msel=m;drawMap()}
 const bB=(id,t,c)=>`<button id="${id}" class="hzb ${c||''}">${t}</button>`;
